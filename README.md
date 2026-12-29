@@ -1,10 +1,51 @@
-# ai-collab 内测版
+![ai-collab · 一个窗口开发，另一个窗口复核](images/cover.png)
 
-在同一台 Windows x64 电脑上，让一个 Codex 窗口负责开发，另一个负责复核。用任务树查分工，用工作台跟踪回复和验收。只装 Codex 就能开始，Claude 按需接入。
+# ai-collab
+
+在同一台 Windows 电脑上，把不同的 Codex 会话放到一棵任务树里。开发窗口改完代码，复核窗口检查结果。回到工作台，看谁还在做、谁已经回复、哪一项等你验收。
+
+**[安装 Codex 插件](#从-github-安装-codex-插件)**　 ·　[下载 Windows x64 独立版](https://github.com/xingtianxiang/ai-collab-beta/releases/download/v0.4.0-beta.3/ai-collab-0.4.0-beta.3-win-x64.exe)　 ·　[更新说明与校验值](https://github.com/xingtianxiang/ai-collab-beta/releases/tag/v0.4.0-beta.3)
+
+## 第一次试，开两个 Codex 窗口就够了
+
+<table>
+<tr>
+<td width="32%"><img src="images/sidebar.png" alt="本机任务树侧屏，按项目展开窗口，显示进行中、新回复和待验收"></td>
+<td valign="middle">
+
+### 在侧屏找到负责的窗口
+
+在启动器打开 **任务树侧屏**。图钉切换贴靠和浮窗，侧屏可以收成一个标签。用 <kbd>Ctrl</kbd> + <kbd>F</kbd> 搜索会话，按 <kbd>F5</kbd> 刷新。
+
+### 先交一件小事
+
+登记并绑定接收窗口后，点分组旁的 **＋**。选中复核窗口，写明要检查的内容，先核对再发送。例如：
+
+> 请只读检查导出功能，在文件名为空时会发生什么？给出复现步骤和预期结果。
+
+### 回到工作台核对结果
+
+点 **需要你处理** 查看待办。收到回复后，按复现步骤验证。需要返修时，在原窗口继续。
+
+</td></tr>
+</table>
+
+[![工作台项目进展，待处理事项和各项目正在执行的任务](images/overview.png)](images/overview.png)
+
+<details>
+<summary>查看深色主题和完整视图</summary>
+
+打开 **完整视图** 后，可切换收件箱、窗口画布和窗口层级，或按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 快查。
+
+![深色工作台，显示项目分工、执行窗口及回复状态](images/workbench.png)
+
+</details>
+
+以上截图来自内测版，窗口和任务均为模拟数据。实际派工需要本机宿主支持，插件不会自动接管审批。
 
 ## 从 GitHub 安装 Codex 插件
 
-插件 **0.4.0-beta.2** 已包含协作规则和 Windows 版 Beta 1 的引擎。只需选一种安装方式。使用支持 `codex plugin` 的 Codex CLI、Git 和 Windows PowerShell，在当前用户的终端逐行运行。无需另外安装 Node.js。
+插件 **0.4.0-beta.3** 已包含协作规则和 内置运行环境。只需选一种安装方式。使用支持 `codex plugin` 的 Codex CLI、Git 和 Windows PowerShell，在当前用户的终端逐行运行。无需另外安装 Node.js。
 
 ```powershell
 codex plugin marketplace add xingtianxiang/ai-collab-beta
@@ -16,21 +57,18 @@ codex plugin list --marketplace ai-collab-beta
 
 > 请核对本仓库的插件清单和启动脚本，按 README 为当前用户安装 ai-collab 插件并检查启用状态。只用 Codex，不安装独立版，不改全局协作规则，不自动信任钩子或发送消息。
 
-在 Codex 桌面版同一项目目录开两个普通会话，各完成一轮对话。在新会话中说：
+在 Codex 桌面版同一项目目录开两个普通会话，各完成一轮对话。在其中一个窗口输入下面这句话。
 
 > 用 ai-collab 检查当前项目，列出这个目录可登记的 Codex 窗口。等我选好再登记。打开任务树，不要绑定或发消息。
 
 如未加载，重启 Codex，确认桌面端和 CLI 使用同一用户配置。插件提供 10 个工具，覆盖环境检查、接入项目、查找与登记窗口、名册、收件箱、打开界面、短记开关、派工预览和发送。接收前需在启动器核对并绑定目标。通过插件发送须本人在本机确认，取消或超时不会发送。高级功能和命令见[功能入口](plugins/ai-collab/skills/ai-collab/references/features.md)和内置使用指南。
 
-**数据范围**　首次启动会校验并解压 `engine.zip` 到 `%LOCALAPPDATA%\AI-Collab Codex\0.4.0-beta.1`。项目名册与独立版分开，同一 Windows 账号下的通道绑定和个人短记可共用。窗口查询读取本机默认 Codex 索引。工具返回的项目名、窗口名、编号及任务信息会进入当前对话。不要在公开反馈里附上这些内容。
-
-自动短记默认关闭。按项目开启后，还需本人在 Codex 审阅、信任钩子。此后会处理该项目的会话开始和用户输入事件，相关短记可能进入对话。无需复制他人的 AGENTS.md。若单位禁用脚本，请遵循单位的管理要求。
-
-卸载前先关闭已开启的自动化与界面，再在 Codex 插件管理中移除 ai-collab。移除插件不会清空引擎目录和用户目录下的 `.ai-collab`、`.ai-collab-personal`。切勿连同其他工具共用的数据一起删除。
+<details>
+<summary>独立安装 Windows 版与手动登记步骤</summary>
 
 ## 独立安装 Windows 版
 
-**[下载 Windows 64 位安装包 · 0.4.0 Beta 1](https://github.com/xingtianxiang/ai-collab-beta/releases/download/v0.4.0-beta.1/ai-collab-0.4.0-beta.1-win-x64.exe)**　[查看版本说明和校验值](https://github.com/xingtianxiang/ai-collab-beta/releases/tag/v0.4.0-beta.1)
+**[下载 Windows 64 位安装包 · 0.4.0 Beta 3](https://github.com/xingtianxiang/ai-collab-beta/releases/download/v0.4.0-beta.3/ai-collab-0.4.0-beta.3-win-x64.exe)**　[查看版本说明和校验值](https://github.com/xingtianxiang/ai-collab-beta/releases/tag/v0.4.0-beta.3)
 
 无需登录 GitHub。独立安装请选择以 `.exe` 结尾的文件。以下步骤仅适用于独立版。
 
@@ -38,7 +76,7 @@ codex plugin list --marketplace ai-collab-beta
 
 1. 运行安装包。程序安装到当前用户，内置 Node.js，无需 npm。安装包暂未做代码签名，请先核对发布页的 SHA-256。单位设备如有限制，请联系管理员。
 2. 从桌面打开 **ai-collab Beta**。点「添加项目」，选择你平时用的项目文件夹。只看任务树或工作台也可以先跳过。
-3. 在自己的 Codex 或 Claude 登录，在该文件夹里完成一次对话。通过「打开任务树」搜索窗口。若启动器「查找窗口」的列表为空，按下方说明补登，再到工作台安排分工。
+3. 在自己的 Codex 或 Claude 登录，在该文件夹里完成一次对话。通过「任务树侧屏」搜索窗口。若启动器「查找窗口」的列表为空，按下方说明补登，再到工作台安排分工。
 4. 开始派工前，核实对方身份，单独绑定目标窗口。先用非敏感小任务。在任务树点「＋」预览内容，确认后发送，再去收件箱查看。未确认送达时按原编号查证，避免重发。
 
 ### 独立版登记 Codex 窗口
@@ -69,7 +107,9 @@ node lib/windows-cli.js tree --cached --text --project '替换为登记的项目
 
 > 需要多窗口协作时，先查看当前项目的 ai-collab 名册和在办任务。已有负责人时优先续接原窗口。涉及其他窗口的绑定、发信、开窗和自动验收时，先核实授权和窗口身份。投递结果不明时按原请求号核查，不重复发送。
 
-## 可以试什么
+</details>
+
+## 更多用法
 
 | 用途 | 入口 |
 | --- | --- |
@@ -88,6 +128,12 @@ node lib/windows-cli.js tree --cached --text --project '替换为登记的项目
 
 这是一套本机工具。各电脑有各自的名册、历史和留言板。请勿把安装目录、账号凭据、对话正文或项目私有文件上传到此仓库。工作台仅监听本机，Vercel Board 由使用者手动打开，使用本机 4100 端口。
 
-卸载前按「使用指南」停用自己开启的调度、钩子和外部插件，再关闭程序，从 Windows「已安装的应用」移除。个人数据和布局会保留。
+独立版卸载前按「使用指南」停用自己开启的调度、钩子和外部插件，再关闭程序，从 Windows「已安装的应用」移除。个人数据和布局会保留。
 
 反馈时请附应用版本、宿主版本、操作步骤、预期和实际结果。请打码窗口名、项目路径和账号信息。
+
+**数据范围**　首次启动会校验引擎和界面更新，安装到 `%LOCALAPPDATA%\AI-Collab Codex\0.4.0-beta.1`。此目录名沿用最早的引擎版本。更新前先退出启动器和任务树，关闭工作台。若涉及本机手动改过的界面文件，更新会停止。项目名册与独立版分开，同一 Windows 账号下的通道绑定和个人短记可共用。窗口查询读取本机默认 Codex 索引。工具返回的项目名、窗口名、编号及任务信息会进入当前对话。不要在公开反馈里附上这些内容。
+
+自动短记默认关闭。按项目开启后，还需本人在 Codex 审阅、信任钩子。此后会处理该项目的会话开始和用户输入事件，相关短记可能进入对话。无需复制他人的 AGENTS.md。若单位禁用脚本，请遵循单位的管理要求。
+
+卸载前先关闭已开启的自动化与界面，再在 Codex 插件管理中移除 ai-collab。移除插件不会清空引擎目录和用户目录下的 `.ai-collab`、`.ai-collab-personal`。切勿连同其他工具共用的数据一起删除。

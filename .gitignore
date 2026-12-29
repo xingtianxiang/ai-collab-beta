@@ -1,5 +1,6 @@
 # Local state and Windows caches are never part of the distribution.
 %SystemDrive%/
+ModuleAnalysisCache
 *.db
 *.sqlite*
 *.log

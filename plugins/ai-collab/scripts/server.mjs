@@ -27,10 +27,10 @@ function call(name,args){
 }
 const modes=()=>fs.existsSync(prefs)?json(prefs):{};
 const keyOf=dir=>dir.toLowerCase();
-const version='0.4.0-beta.2';
+const version='0.4.0-beta.3';
 run('../setup.mjs',['init']);
 tool('collab_status','检查本机引擎和指定目录的接入状态，不列其他项目。',{directory},a=>{
- const info={version,engine:'0.4.0-beta.1',platform:process.platform};
+ const info={version,engine:version,platform:process.platform};
  if(!a.directory)return info;
  const dir=local(a.directory);
  const registered=json(at('window-registry.json')).projects.some(p=>p.roots.some(r=>!path.relative(r,dir)));

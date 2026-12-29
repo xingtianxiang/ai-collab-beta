@@ -36,6 +36,7 @@ $env:NODE_OPTIONS=$null
 $env:NODE_PATH=$null
 $env:PATH=(Join-Path $root 'runtime')+';'+$env:PATH
 $env:AI_COLLAB_PLUGIN_ENGINE=$root
+if (!$Hook) { . (Join-Path $PSScriptRoot 'appearance.ps1') }
 [Console]::InputEncoding=New-Object System.Text.UTF8Encoding($false)
 [Console]::OutputEncoding=New-Object System.Text.UTF8Encoding($false)
 $OutputEncoding=[Console]::OutputEncoding

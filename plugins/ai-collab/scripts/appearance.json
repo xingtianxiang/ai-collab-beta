@@ -1,0 +1,29 @@
+{
+  "archive": "62214bde3bcfd1ce0ee9ce405f0a5fa33ad71f06a4b0baedd7e7e218169a1104",
+  "changes": {
+    "Guide.html": [
+      "01853cdc29df108582e060bd1c81e244085f5afb5eadcfc60ab24ce01957e9db",
+      "d20a202b4bfaa6f7fc6b18d22b47db07fea1e00ba92fd7f6a2bfde515a29987f"
+    ],
+    "ai-collab.exe": [
+      "cfb1ef978851a7784ffa138a4044bd255aab2d9429f12235d18f49e56d7a04a1",
+      "59376b134bd4be25c71bc505d0ac9102899a2811cc428c6a9f3e6b2db2877f10"
+    ],
+    "dsh-collab/local/task-tree/Codex任务树.exe": [
+      "d193bdebad9b0fca31b00ff01a3bc52c141a1239110c0ccf0546bb689ec9d5d9",
+      "f65f4bb1ea743f73ed95466a9ef1f30490fdbfeaf16c51e6a8b933c4c75a308a"
+    ],
+    "dsh-collab/local/workbench/app.js": [
+      "51ec5858fe5663d918fa1c3c6ed59cab2e76efbbccc138c7edd3e814732ed8a9",
+      "11d10f687728b12dd4e9d4c484baba645db2448a19f3528ac88a9ca946e8939f"
+    ],
+    "dsh-collab/local/workbench/theme.css": [
+      "597fd41b171ec4723e39ab2afedc09628455beeab1c8c35573bd06f8e435897b",
+      "75f48cfe1d07b683f43a4ad02f3040a3272bd8b42d769b0a9c50fd0c3247c9f1"
+    ],
+    "tools.cmd": [
+      "a9d154373ba6cc29dd8c89b166d0d3cb3f8a94903669fec5466f663b4bff634b",
+      "6d18529722db05f71da333eea3db39b16962ef17c90f713b08533ebb26feb26a"
+    ]
+  }
+}
