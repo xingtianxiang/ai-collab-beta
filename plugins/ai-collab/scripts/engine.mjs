@@ -37,21 +37,5 @@ export function run(script,args=[],options={}){
  return out.stdout.trim();
 }
 export function candidates(dir){
- const file=path.join(process.env.USERPROFILE,'.codex','state_5.sqlite');
- if(!fs.existsSync(file))return [];
- check(fs.lstatSync(file).isFile(),'CODEX_INDEX_INVALID');
- const db=new DatabaseSync(file,{readOnly:true,timeout:1000});
- try{
-  const rows=db.prepare("SELECT id,cwd,name FROM threads WHERE source='vscode' AND archived=0 AND agent_path IS NULL AND attached_thread_parent_id IS NULL AND ((originator='Codex Desktop' AND thread_source='user') OR originator='ai_collab_codex_channel') ORDER BY updated_at_ms DESC").iterate();
-  const result=[];
-  for(const row of rows){
-   if(typeof row.cwd!=='string'||!/^[a-f0-9-]{36}$/.test(row.id))continue;
-   const cwd=row.cwd.replace(/^\\\\\?\\(?=[a-z]:\\)/i,'');
-   if(!/^[a-z]:[\\/]/i.test(cwd)||path.relative(dir,cwd)!=='')continue;
-   result.push({id:row.id,name:typeof row.name==='string'?row.name.slice(0,120):null});
-   if(result.length>=100)break;
-  }
-  return result;
- }finally{db.close()}
+ return JSON.parse(run('../setup.mjs',['candidates',Buffer.from(dir).toString('base64')],{error:'CODEX_INDEX_UNAVAILABLE'}));
 }
-import {DatabaseSync} from 'node:sqlite';

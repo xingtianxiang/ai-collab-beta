@@ -27,7 +27,7 @@ function call(name,args){
 }
 const modes=()=>fs.existsSync(prefs)?json(prefs):{};
 const keyOf=dir=>dir.toLowerCase();
-const version='0.4.0-beta.3';
+const version='0.4.0-beta.4';
 run('../setup.mjs',['init']);
 tool('collab_status','检查本机引擎和指定目录的接入状态，不列其他项目。',{directory},a=>{
  const info={version,engine:version,platform:process.platform};
@@ -107,11 +107,12 @@ tool('preview_task','只预览本项目已绑定窗口的派工。仅 ready 可�
  const {confirm,...result}=JSON.parse(run('local/tree-task.mjs',['preview'],{input}));
  if(result.state!=='ready')return result;
  check(result.requestId===requestId&&/^[a-f0-9]{64}$/.test(confirm),'INVALID_PREVIEW');
- const message=['确认发送这条任务？','项目 '+p.name,'目标 '+w.host+' '+w.id,'请求 '+requestId,'',a.text].join('\n');
+ const name=String(w.name||'未命名窗口').replace(/[\x00-\x1f\u2028-\u202e\u2066-\u2069]/g,' ').slice(0,120);
+ const message=['项目    '+p.name,'接收    '+w.host+'  /  '+name+'  ·  '+w.id.slice(-8),'窗口    '+w.id,'请求    '+requestId,'','任务内容',a.text].join('\n');
  if(pending.size>=16)pending.delete(pending.keys().next().value);
  pending.set(requestId,{input,confirm,message});
  setTimeout(()=>pending.delete(requestId),180000).unref();
- return {...result,project:p.name,host:w.host,id:w.id,text:a.text};
+ return {...result,project:p.name,host:w.host,id:w.id,name,text:a.text};
 });
 tool('send_task','用户已授权这一笔派工后，弹窗由用户本人确认。仅用当前连接三分钟内的预览号。结果不明时按原号查回执。',{requestId:id},({requestId})=>{
  const item=pending.get(requestId);

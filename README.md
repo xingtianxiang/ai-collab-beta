@@ -1,51 +1,14 @@
-![ai-collab · 一个窗口开发，另一个窗口复核](images/cover.png)
-
 # ai-collab
 
-在同一台 Windows 电脑上，把不同的 Codex 会话放到一棵任务树里。开发窗口改完代码，复核窗口检查结果。回到工作台，看谁还在做、谁已经回复、哪一项等你验收。
+一个对话负责开发，另一个对话负责复核。用任务树看分工，回到工作台看谁已回复、哪项等你验收。
 
-**[安装 Codex 插件](#从-github-安装-codex-插件)**　 ·　[下载 Windows x64 独立版](https://github.com/xingtianxiang/ai-collab-beta/releases/download/v0.4.0-beta.3/ai-collab-0.4.0-beta.3-win-x64.exe)　 ·　[更新说明与校验值](https://github.com/xingtianxiang/ai-collab-beta/releases/tag/v0.4.0-beta.3)
+**Windows x64 · Beta 4**　[安装 Codex 插件](#从-github-安装-codex-插件)　·　[下载 Windows 独立版](https://github.com/xingtianxiang/ai-collab-beta/releases/download/v0.4.0-beta.4/ai-collab-0.4.0-beta.4-win-x64.exe)　·　[校验值与更新说明](https://github.com/xingtianxiang/ai-collab-beta/releases/tag/v0.4.0-beta.4)
 
-## 第一次试，开两个 Codex 窗口就够了
-
-<table>
-<tr>
-<td width="32%"><img src="images/sidebar.png" alt="本机任务树侧屏，按项目展开窗口，显示进行中、新回复和待验收"></td>
-<td valign="middle">
-
-### 在侧屏找到负责的窗口
-
-在启动器打开 **任务树侧屏**。图钉切换贴靠和浮窗，侧屏可以收成一个标签。用 <kbd>Ctrl</kbd> + <kbd>F</kbd> 搜索会话，按 <kbd>F5</kbd> 刷新。
-
-### 先交一件小事
-
-登记并绑定接收窗口后，点分组旁的 **＋**。选中复核窗口，写明要检查的内容，先核对再发送。例如：
-
-> 请只读检查导出功能，在文件名为空时会发生什么？给出复现步骤和预期结果。
-
-### 回到工作台核对结果
-
-点 **需要你处理** 查看待办。收到回复后，按复现步骤验证。需要返修时，在原窗口继续。
-
-</td></tr>
-</table>
-
-[![工作台项目进展，待处理事项和各项目正在执行的任务](images/overview.png)](images/overview.png)
-
-<details>
-<summary>查看深色主题和完整视图</summary>
-
-打开 **完整视图** 后，可切换收件箱、窗口画布和窗口层级，或按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 快查。
-
-![深色工作台，显示项目分工、执行窗口及回复状态](images/workbench.png)
-
-</details>
-
-以上截图来自内测版，窗口和任务均为模拟数据。实际派工需要本机宿主支持，插件不会自动接管审批。
+[![ai-collab 的任务树侧屏和工作台](images/cover.png)](images/overview.png)
 
 ## 从 GitHub 安装 Codex 插件
 
-插件 **0.4.0-beta.3** 已包含协作规则和 内置运行环境。只需选一种安装方式。使用支持 `codex plugin` 的 Codex CLI、Git 和 Windows PowerShell，在当前用户的终端逐行运行。无需另外安装 Node.js。
+只需选一种安装方式。已有 Codex 桌面版、Git 和支持 `codex plugin` 的 Codex CLI，就可以在 Windows PowerShell 逐行运行下面三条命令。插件内置运行环境和协作规则，无需 Claude、Node.js 或他人的全局配置。
 
 ```powershell
 codex plugin marketplace add xingtianxiang/ai-collab-beta
@@ -53,39 +16,87 @@ codex plugin add ai-collab@ai-collab-beta
 codex plugin list --marketplace ai-collab-beta
 ```
 
-也可以把这个仓库链接和这段话交给有本机操作权限的 Codex。
+**看到 ai-collab 已启用**，就可以回到 Codex。若对话中还找不到插件，重启 Codex，确认 CLI 和桌面端使用同一个 Windows 用户和默认配置。首次试用可跳过自动短记和钩子信任。
 
-> 请核对本仓库的插件清单和启动脚本，按 README 为当前用户安装 ai-collab 插件并检查启用状态。只用 Codex，不安装独立版，不改全局协作规则，不自动信任钩子或发送消息。
+<details>
+<summary>想让 Codex 帮你安装？把这段话交给它</summary>
 
-在 Codex 桌面版同一项目目录开两个普通会话，各完成一轮对话。在其中一个窗口输入下面这句话。
+> 请检查 https://github.com/xingtianxiang/ai-collab-beta 的插件清单和启动脚本，按 README 为当前用户安装 Codex 插件，检查是否启用并报告版本。不要装独立版、修改全局协作规则、信任钩子或发消息。
 
-> 用 ai-collab 检查当前项目，列出这个目录可登记的 Codex 窗口。等我选好再登记。打开任务树，不要绑定或发消息。
+</details>
 
-如未加载，重启 Codex，确认桌面端和 CLI 使用同一用户配置。插件提供 10 个工具，覆盖环境检查、接入项目、查找与登记窗口、名册、收件箱、打开界面、短记开关、派工预览和发送。接收前需在启动器核对并绑定目标。通过插件发送须本人在本机确认，取消或超时不会发送。高级功能和命令见[功能入口](plugins/ai-collab/skills/ai-collab/references/features.md)和内置使用指南。
+## 第一次使用，先看见两个对话
+
+一个「窗口」就是一个 Codex 对话。同一个桌面应用里，在**同一个项目目录**开两个普通对话，各完成一轮。可以分别命名为「开发窗口」和「独立复核」。
+
+**1. 找到对话。** 在其中一个对话里输入下面这句话。你应该看到候选名称和编号。先核对项目，再选要登记的两个窗口。
+
+> 用 ai-collab 检查当前项目，列出这个目录可登记的 Codex 窗口，等我选好再登记。不要绑定或发消息。
+
+**2. 登记后打开侧屏。** 选好后告诉 Codex 要登记的窗口。两个窗口都出现在任务树里，就完成了第一次接入。只看分工可以停在这里。
+
+> 接入当前项目，预览并登记我选中的这两个窗口，核对名册后打开任务树和启动器。不要绑定或发消息。
+
+**3. 需要派工时再绑定。** 启动器里选择本项目，选中已登记的「独立复核」，点 **绑定接收窗口**，核对目录和完整编号。只需要绑定接收方。下次可以直接说「用 ai-collab 打开启动器」。
+
+![启动器中选中了已登记的独立复核，可以单独绑定接收窗口](images/start.png)
+
+**4. 预览第一次复核。** 在开发对话里让插件预览下面的例子。请换成自己项目里的一件小事。核对接收窗口、编号和正文后再授权发送。插件会弹出本机确认框，默认选中取消。
+
+> 请用 ai-collab 预览发给「独立复核」的任务，先不要发送。任务内容是「只读检查导出功能，文件名为空时会发生什么？请写出复现步骤，不改文件。」
+
+<details>
+<summary>查看插件发送确认框</summary>
+
+![接收窗口名称和编号、请求号、完整任务及默认取消按钮](images/confirm.png)
+
+</details>
+
+<table>
+<tr><td width="32%"><img src="images/sidebar.png" alt="按项目展开的任务树侧屏"></td><td valign="middle">
+
+### 任务树看分工
+
+分组旁的 **＋** 也可以预览任务。图钉切换贴靠和浮窗，侧屏可以收成一个标签。用 <kbd>Ctrl</kbd> + <kbd>F</kbd> 搜索，按 <kbd>F5</kbd> 刷新。
+
+### 工作台跟进结果
+
+**进行中** 表示窗口还在工作。**新回复** 提醒你去读消息。**待验收** 需要你核对实际结果。点工作台的 **需要你处理** 查看待办，返修可以回原窗口继续。
+
+</td></tr>
+</table>
+
+[![工作台中有两笔等对方回复，一笔待验收](images/overview.png)](images/overview.png)
+
+<details>
+<summary>查看深色主题和完整视图</summary>
+
+打开 **完整视图** 后，可切换收件箱、窗口画布和窗口层级，或按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 快查。
+
+![深色工作台](images/workbench.png)
+
+</details>
+
+以上截图使用模拟数据。发送能力取决于本机宿主版本和窗口状态。插件不会自动接管审批。
+
+## 卡在哪一步？
+
+| 现象 | 下一步 |
+| --- | --- |
+| 没看到候选 | 核对当前选择的目录。使用默认 Codex 桌面配置，完成一轮普通对话再点「刷新窗口」。候选最多列出最近 100 个，排除归档和子代理。 |
+| 绑定按钮不可用 | 先选择一个已登记窗口。待登记的窗口需先点「登记窗口」。 |
+| 接收窗口忙或身份未核实 | 打开原对话，确认它已空闲。核对项目、编号、绑定和宿主支持情况后再预览。 |
+| Claude 原窗口打开超时 | 桌面可能已切到对话，收消息的进程仍未就绪。先按原请求号查结果。若明确无记录，切回原对话等加载完成，再核验原绑定和可发送状态。 |
+| 已提交但送达不明 | 保留原请求号，在收件箱和原通道查证。不要换号重发。 |
 
 <details>
 <summary>独立安装 Windows 版与手动登记步骤</summary>
 
-## 独立安装 Windows 版
+### 独立安装 Windows 版
 
-**[下载 Windows 64 位安装包 · 0.4.0 Beta 3](https://github.com/xingtianxiang/ai-collab-beta/releases/download/v0.4.0-beta.3/ai-collab-0.4.0-beta.3-win-x64.exe)**　[查看版本说明和校验值](https://github.com/xingtianxiang/ai-collab-beta/releases/tag/v0.4.0-beta.3)
+[下载 Windows x64 安装包](https://github.com/xingtianxiang/ai-collab-beta/releases/download/v0.4.0-beta.4/ai-collab-0.4.0-beta.4-win-x64.exe) 后，先核对[发布页的 SHA-256](https://github.com/xingtianxiang/ai-collab-beta/releases/tag/v0.4.0-beta.4)。安装包暂未做代码签名，单位设备请遵循管理员规定。安装到当前用户，无需 Git 或单独安装 Node.js。
 
-无需登录 GitHub。独立安装请选择以 `.exe` 结尾的文件。以下步骤仅适用于独立版。
-
-### 第一次用
-
-1. 运行安装包。程序安装到当前用户，内置 Node.js，无需 npm。安装包暂未做代码签名，请先核对发布页的 SHA-256。单位设备如有限制，请联系管理员。
-2. 从桌面打开 **ai-collab Beta**。点「添加项目」，选择你平时用的项目文件夹。只看任务树或工作台也可以先跳过。
-3. 在自己的 Codex 或 Claude 登录，在该文件夹里完成一次对话。通过「任务树侧屏」搜索窗口。若启动器「查找窗口」的列表为空，按下方说明补登，再到工作台安排分工。
-4. 开始派工前，核实对方身份，单独绑定目标窗口。先用非敏感小任务。在任务树点「＋」预览内容，确认后发送，再去收件箱查看。未确认送达时按原编号查证，避免重发。
-
-### 独立版登记 Codex 窗口
-
-Windows 上的 Codex 桌面版可以单独使用。先在同一个项目打开两个普通会话，分别负责开发和复核。无需 Claude，无需复制别人的本地规则或改动全局配置。任务树可以读取本机 Codex 索引，启动器的窗口列表依赖名册，首次使用时可能为空。
-
-把本页链接和下面这段话一起交给有本机操作权限的 Codex 即可。
-
-> 请按本页说明安装 Windows 版 ai-collab，先核对发布页 SHA-256。只配置 Codex，指导我用启动器添加当前项目。仅预览并登记我选定的两个普通会话，用只读清单确认它们属于同一个项目。不要自动绑定、发送消息、修改全局配置或开启后台任务。
+从桌面打开 **ai-collab Beta**，点「添加项目」，选择 Codex 使用的同一个目录。选中候选窗口，点「登记窗口」并核对编号。逐个登记后点「任务树侧屏」。后续绑定和预览可直接在启动器与任务树完成。
 
 **已有窗口未列出时**，在启动器点「打开命令行」，输入 `powershell -NoProfile`。将第一行引号内的文字替换为所选会话的完整线程 ID，可从该会话链接中取得。每个窗口分别操作一次。
 
@@ -111,6 +122,8 @@ node lib/windows-cli.js tree --cached --text --project '替换为登记的项目
 
 ## 更多用法
 
+插件提供 10 个工具，覆盖环境检查、项目接入、窗口查找和登记、名册、收件箱、打开界面、短记开关、任务预览和发送。详见[功能入口](plugins/ai-collab/skills/ai-collab/references/features.md)。
+
 | 用途 | 入口 |
 | --- | --- |
 | 单窗记忆、恢复上下文 | 使用指南 → 任务记忆与个人短记 |
@@ -132,7 +145,7 @@ node lib/windows-cli.js tree --cached --text --project '替换为登记的项目
 
 反馈时请附应用版本、宿主版本、操作步骤、预期和实际结果。请打码窗口名、项目路径和账号信息。
 
-**数据范围**　首次启动会校验引擎和界面更新，安装到 `%LOCALAPPDATA%\AI-Collab Codex\0.4.0-beta.1`。此目录名沿用最早的引擎版本。更新前先退出启动器和任务树，关闭工作台。若涉及本机手动改过的界面文件，更新会停止。项目名册与独立版分开，同一 Windows 账号下的通道绑定和个人短记可共用。窗口查询读取本机默认 Codex 索引。工具返回的项目名、窗口名、编号及任务信息会进入当前对话。不要在公开反馈里附上这些内容。
+**插件数据范围**　首次启动会校验引擎和界面更新，安装到 `%LOCALAPPDATA%\AI-Collab Codex\0.4.0-beta.1`。此目录名沿用最早的引擎版本。更新前先退出启动器和任务树，关闭工作台。若涉及本机手动改过的程序文件，更新会停止。项目名册与独立版分开，同一 Windows 账号下的通道绑定和个人短记可共用。窗口查询读取本机默认 Codex 索引。工具返回的项目名、窗口名、编号及任务信息会进入当前对话。不要在公开反馈里附上这些内容。
 
 自动短记默认关闭。按项目开启后，还需本人在 Codex 审阅、信任钩子。此后会处理该项目的会话开始和用户输入事件，相关短记可能进入对话。无需复制他人的 AGENTS.md。若单位禁用脚本，请遵循单位的管理要求。
 

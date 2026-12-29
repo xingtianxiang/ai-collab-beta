@@ -17,7 +17,7 @@ try {
   }
   $current = Get-RuntimeDigest $file
   if ($current -eq $hashes[1]) {continue}
-  if ($current -ne $hashes[0]) {throw "Local change preserved: $relative"}
+  if ($current -ne $hashes[0] -and $current -ne $hashes[2]) {throw "Local change preserved: $relative"}
   $updates += [pscustomobject]@{file=$file;entry=$entry;hashes=$hashes}
  }
  foreach ($update in $updates) {
@@ -27,7 +27,7 @@ try {
    if ((Get-RuntimeDigest $tmp) -ne $update.hashes[1]) {throw 'Appearance checksum mismatch'}
    $actual = Get-RuntimeDigest $update.file
    if ($actual -eq $update.hashes[1]) {continue}
-   if ($actual -ne $update.hashes[0]) {throw 'Local changes preserved'}
+   if ($actual -ne $update.hashes[0] -and $actual -ne $update.hashes[2]) {throw 'Local changes preserved'}
    [IO.File]::Replace($tmp,$update.file,[NullString]::Value)
   } finally {
    if ([IO.File]::Exists($tmp)) {[IO.File]::Delete($tmp)}
