@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "collab": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-File",
+        "./scripts/start.ps1"
+      ],
+      "cwd": ".",
+      "startup_timeout_sec": 45,
+      "tool_timeout_sec": 90
+    }
+  }
+}

@@ -1,19 +1,47 @@
 # ai-collab 内测版
 
-在 Windows 上整理 Codex 和 Claude 的窗口，交接任务，在同一处查看回复和验收进度。
+在同一台 Windows x64 电脑上，让一个 Codex 窗口负责开发，另一个负责复核。用任务树查分工，用工作台跟踪回复和验收。只装 Codex 就能开始，Claude 按需接入。
+
+## 从 GitHub 安装 Codex 插件
+
+插件 **0.4.0-beta.2** 已包含协作规则和 Windows 版 Beta 1 的引擎。只需选一种安装方式。使用支持 `codex plugin` 的 Codex CLI、Git 和 Windows PowerShell，在当前用户的终端逐行运行。无需另外安装 Node.js。
+
+```powershell
+codex plugin marketplace add xingtianxiang/ai-collab-beta
+codex plugin add ai-collab@ai-collab-beta
+codex plugin list --marketplace ai-collab-beta
+```
+
+也可以把这个仓库链接和这段话交给有本机操作权限的 Codex。
+
+> 请核对本仓库的插件清单和启动脚本，按 README 为当前用户安装 ai-collab 插件并检查启用状态。只用 Codex，不安装独立版，不改全局协作规则，不自动信任钩子或发送消息。
+
+在 Codex 桌面版同一项目目录开两个普通会话，各完成一轮对话。在新会话中说：
+
+> 用 ai-collab 检查当前项目，列出这个目录可登记的 Codex 窗口。等我选好再登记。打开任务树，不要绑定或发消息。
+
+如未加载，重启 Codex，确认桌面端和 CLI 使用同一用户配置。插件提供 10 个工具，覆盖环境检查、接入项目、查找与登记窗口、名册、收件箱、打开界面、短记开关、派工预览和发送。接收前需在启动器核对并绑定目标。通过插件发送须本人在本机确认，取消或超时不会发送。高级功能和命令见[功能入口](plugins/ai-collab/skills/ai-collab/references/features.md)和内置使用指南。
+
+**数据范围**　首次启动会校验并解压 `engine.zip` 到 `%LOCALAPPDATA%\AI-Collab Codex\0.4.0-beta.1`。项目名册与独立版分开，同一 Windows 账号下的通道绑定和个人短记可共用。窗口查询读取本机默认 Codex 索引。工具返回的项目名、窗口名、编号及任务信息会进入当前对话。不要在公开反馈里附上这些内容。
+
+自动短记默认关闭。按项目开启后，还需本人在 Codex 审阅、信任钩子。此后会处理该项目的会话开始和用户输入事件，相关短记可能进入对话。无需复制他人的 AGENTS.md。若单位禁用脚本，请遵循单位的管理要求。
+
+卸载前先关闭已开启的自动化与界面，再在 Codex 插件管理中移除 ai-collab。移除插件不会清空引擎目录和用户目录下的 `.ai-collab`、`.ai-collab-personal`。切勿连同其他工具共用的数据一起删除。
+
+## 独立安装 Windows 版
 
 **[下载 Windows 64 位安装包 · 0.4.0 Beta 1](https://github.com/xingtianxiang/ai-collab-beta/releases/download/v0.4.0-beta.1/ai-collab-0.4.0-beta.1-win-x64.exe)**　[查看版本说明和校验值](https://github.com/xingtianxiang/ai-collab-beta/releases/tag/v0.4.0-beta.1)
 
-无需登录 GitHub。下载文件名以 `.exe` 结尾。GitHub 自动提供的 Source code 压缩包只包含这份说明。
+无需登录 GitHub。独立安装请选择以 `.exe` 结尾的文件。以下步骤仅适用于独立版。
 
-## 第一次用
+### 第一次用
 
 1. 运行安装包。程序安装到当前用户，内置 Node.js，无需 npm。安装包暂未做代码签名，请先核对发布页的 SHA-256。单位设备如有限制，请联系管理员。
 2. 从桌面打开 **ai-collab Beta**。点「添加项目」，选择你平时用的项目文件夹。只看任务树或工作台也可以先跳过。
 3. 在自己的 Codex 或 Claude 登录，在该文件夹里完成一次对话。通过「打开任务树」搜索窗口。若启动器「查找窗口」的列表为空，按下方说明补登，再到工作台安排分工。
 4. 开始派工前，核实对方身份，单独绑定目标窗口。先用非敏感小任务。在任务树点「＋」预览内容，确认后发送，再去收件箱查看。未确认送达时按原编号查证，避免重发。
 
-## 只用 Codex 也可以
+### 独立版登记 Codex 窗口
 
 Windows 上的 Codex 桌面版可以单独使用。先在同一个项目打开两个普通会话，分别负责开发和复核。无需 Claude，无需复制别人的本地规则或改动全局配置。任务树可以读取本机 Codex 索引，启动器的窗口列表依赖名册，首次使用时可能为空。
 

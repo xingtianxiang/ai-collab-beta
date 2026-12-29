@@ -1,0 +1,14 @@
+# Local state and Windows caches are never part of the distribution.
+%SystemDrive%/
+*.db
+*.sqlite*
+*.log
+.env*
+**/state/
+**/projects/
+**/.ai-collab*/
+**/.codex/
+**/.claude/
+window-registry.json
+routes.json
+binding.json

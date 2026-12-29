@@ -1,0 +1,20 @@
+{
+  "name": "ai-collab-beta",
+  "interface": {
+    "displayName": "ai-collab Beta"
+  },
+  "plugins": [
+    {
+      "name": "ai-collab",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ai-collab"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

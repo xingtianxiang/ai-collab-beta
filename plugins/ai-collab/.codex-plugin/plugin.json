@@ -1,0 +1,20 @@
+{
+  "name": "ai-collab",
+  "version": "0.4.0-beta.2",
+  "description": "Windows 本机的 Codex 多窗口协作、任务树、工作台和可选的 Claude 通道。",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "ai-collab",
+    "shortDescription": "整理本机窗口、交接任务、追踪回复与验收",
+    "developerName": "ai-collab",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "检查 ai-collab 环境，列出当前项目可以登记的 Codex 窗口。",
+      "打开 ai-collab 任务树。",
+      "用 ai-collab 查看当前项目的待验收任务。"
+    ],
+    "brandColor": "#1E53BA"
+  }
+}
